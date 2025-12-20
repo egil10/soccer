@@ -62,15 +62,37 @@ const LAST_NAMES = [
 // Positions
 const POSITIONS = ['Goalkeeper', 'Defender', 'Midfielder', 'Forward'];
 
-// Team name components
-const TEAM_PREFIXES = [
-    'FK', 'IL', 'SK', 'IF', 'IK', 'Stabæk', 'Vålerenga', 'Lillestrøm', 'Rosenborg',
-    'Molde', 'Bodø/Glimt', 'Tromsø', 'Viking', 'Brann', 'Haugesund', 'Sarpsborg',
-    'Strømsgodset', 'Odd', 'Sandefjord', 'Aalesund', 'Kristiansund', 'Mjøndalen'
-];
-
-const TEAM_SUFFIXES = [
-    'BK', 'FK', 'IL', 'TIL', '08', 'Fotball', 'United', 'City'
+// Real Norwegian team names
+const REAL_TEAM_NAMES = [
+    // Eliteserien
+    'Rosenborg BK', 'Molde FK', 'Bodø/Glimt', 'Vålerenga Fotball', 'Lillestrøm SK',
+    'Viking FK', 'Brann', 'Tromsø IL', 'Haugesund', 'Sarpsborg 08',
+    'Strømsgodset', 'Odd', 'Sandefjord Fotball', 'Aalesunds FK', 'Kristiansund BK', 'Stabæk',
+    // OBOS-ligaen
+    'Mjøndalen IF', 'Sogndal Fotball', 'Ranheim Fotball', 'Raufoss IL', 'Åsane Fotball',
+    'Kongsvinger IL', 'Lyn 1896', 'Levanger FK', 'Bryne FK', 'Egersunds IK',
+    'Sandnes Ulf', 'Start', 'Fredrikstad FK', 'HamKam', 'Moss FK', 'Stjørdals-Blink',
+    // 2. divisjon
+    'Grorud IL', 'Hødd', 'Strømmen IF', 'Ullensaker/Kisa', 'Skeid', 'Vard Haugesund',
+    'Sotra SK', 'Nest-Sotra', 'Florø SK', 'Brattvåg IL', 'Tromsdalen UIL', 'Alta IF',
+    'Kjelsås IL', 'Eidsvold Turn', 'Asker', 'Follo FK', 'Notodden FK', 'Jerv',
+    'Arendal Fotball', 'Vindbjart FK', 'Flekkerøy IL', 'Mandalskameratene', 'Vidar', 'Sola FK',
+    'Bryne FK 2', 'Åkra IL', 'Stord IL', 'Fyllingsdalen',
+    // 3. divisjon
+    'Frigg Oslo FK', 'Nordstrand IF', 'Bærum SK', 'Stabæk 2', 'Oppsal IF', 'Lokomotiv Oslo',
+    'Flint Fotball', 'Kvik Halden', 'Sarpsborg 08 2', 'Fredrikstad 2', 'Moss 2', 'Askim IF',
+    'Elverum Fotball', 'Gjøvik-Lyn', 'Raufoss 2', 'Lillehammer FK', 'Hamar IL', 'Brumunddal Fotball',
+    'Træff SK', 'Strindheim IL', 'Nardo FK', 'Byåsen IL', 'Rosenborg 2', 'Ranheim 2',
+    'Molde 2', 'Kristiansund 2', 'Aalesund 2', 'Hødd 2', 'Stryn TIL', 'Ørsta IL',
+    'Førde IL', 'Sogndal 2', 'Voss FK', 'Åsane 2', 'Brann 2', 'Nest-Sotra 2',
+    'Fyllingsdalen 2', 'Stord 2', 'Haugesund 2', 'Viking 2', 'Bryne 2', 'Sandnes Ulf 2',
+    'Egersund 2', 'Vidar 2', 'Start 2', 'Arendal 2', 'Odd 2', 'Pors Grenland',
+    'Sandefjord 2', 'Strømsgodset 2', 'Mjøndalen 2', 'Lillestrøm 2', 'Vålerenga 2', 'Lyn 2',
+    // Women's teams
+    'Rosenborg Kvinner', 'Vålerenga Damer', 'LSK Kvinner', 'Brann Kvinner', 'Arna-Bjørnar',
+    'Kolbotn IL', 'Sandviken IL', 'Klepp IL', 'Avaldsnes IL', 'Amazon Grimstad',
+    'Lyn Kvinner', 'Stabæk Kvinner', 'Asker Fotball Damer', 'Røa IL', 'Grand Bodø',
+    'Medkila IL', 'Fart IL', 'Fortuna Ålesund', 'Kattem IL', 'Trondheims-Ørn',
 ];
 
 // Utility functions
@@ -86,13 +108,28 @@ function generateId(prefix: string, index: number): string {
     return `${prefix}_${String(index).padStart(6, '0')}`;
 }
 
+const usedTeamNames = new Set<string>();
+
 function generateTeamName(index: number): string {
-    if (index < TEAM_PREFIXES.length) {
-        return TEAM_PREFIXES[index];
+    // Use real team names, ensuring uniqueness
+    if (index < REAL_TEAM_NAMES.length) {
+        const name = REAL_TEAM_NAMES[index];
+        usedTeamNames.add(name);
+        return name;
     }
-    const prefix = randomChoice(TEAM_PREFIXES);
-    const suffix = randomChoice(TEAM_SUFFIXES);
-    return `${prefix} ${suffix}`;
+
+    // Fallback: generate unique name
+    let attempts = 0;
+    while (attempts < 100) {
+        const name = REAL_TEAM_NAMES[randomInt(0, REAL_TEAM_NAMES.length - 1)] + ` ${String.fromCharCode(65 + attempts)}`;
+        if (!usedTeamNames.has(name)) {
+            usedTeamNames.add(name);
+            return name;
+        }
+        attempts++;
+    }
+
+    return `Team ${index}`;
 }
 
 function generatePlayerName(): string {
@@ -189,8 +226,19 @@ function generateMatches(teams: any[]) {
                 const awayTeam = leagueTeams[m * 2 + 1];
 
                 if (homeTeam && awayTeam) {
-                    const homeScore = randomInt(0, 5);
-                    const awayScore = randomInt(0, 5);
+                    // More realistic scoring (avg 2.8 goals/match)
+                    // Weighted towards lower scores
+                    const totalGoals = Math.random() < 0.15 ? 0 : // 15% chance of 0 goals
+                        Math.random() < 0.25 ? 1 : // 25% chance of 1 goal
+                            Math.random() < 0.35 ? 2 : // 35% chance of 2 goals
+                                Math.random() < 0.45 ? 3 : // 45% chance of 3 goals
+                                    Math.random() < 0.60 ? 4 : // 60% chance of 4 goals
+                                        Math.random() < 0.75 ? 5 : // 75% chance of 5 goals
+                                            randomInt(6, 8);           // Rare high-scoring
+
+                    // Distribute goals between teams
+                    const homeScore = randomInt(0, totalGoals);
+                    const awayScore = totalGoals - homeScore;
 
                     matches.push({
                         id: generateId('match', matchIndex),
@@ -234,17 +282,26 @@ function generatePlayerMatchStats(matches: any[], players: any[]) {
         const homeLineup = homePlayers.slice(0, CONFIG.AVG_PLAYERS_PER_MATCH);
         const awayLineup = awayPlayers.slice(0, CONFIG.AVG_PLAYERS_PER_MATCH);
 
-        // Distribute goals among players
-        let homeGoalsLeft = match.homeScore;
-        let awayGoalsLeft = match.awayScore;
+        // Distribute goals properly among players
+        const homeGoalScorers: number[] = [];
+        const awayGoalScorers: number[] = [];
+
+        // Assign goals to random players (forwards/midfielders more likely)
+        for (let g = 0; g < match.homeScore; g++) {
+            const scorerIndex = Math.random() < 0.7 ? randomInt(0, 10) : randomInt(0, 13); // Favor starters
+            homeGoalScorers.push(scorerIndex);
+        }
+        for (let g = 0; g < match.awayScore; g++) {
+            const scorerIndex = Math.random() < 0.7 ? randomInt(0, 10) : randomInt(0, 13);
+            awayGoalScorers.push(scorerIndex);
+        }
 
         // Home team stats
         for (let i = 0; i < homeLineup.length; i++) {
             const player = homeLineup[i];
             const started = i < 11;
-            const minutes = started ? randomInt(70, 90) : randomInt(10, 30);
-            const goals = homeGoalsLeft > 0 && Math.random() < 0.3 ? 1 : 0;
-            homeGoalsLeft -= goals;
+            const minutes = started ? randomInt(75, 90) : randomInt(10, 35);
+            const goals = homeGoalScorers.filter(idx => idx === i).length;
 
             stats.push({
                 matchId: match.id,
@@ -252,7 +309,7 @@ function generatePlayerMatchStats(matches: any[], players: any[]) {
                 teamId: match.homeTeamId,
                 minutes,
                 goals,
-                assists: Math.random() < 0.2 ? 1 : 0,
+                assists: Math.random() < 0.15 ? 1 : 0,
                 started,
                 teamGoalsFor: match.homeScore,
                 teamGoalsAgainst: match.awayScore,
@@ -263,9 +320,8 @@ function generatePlayerMatchStats(matches: any[], players: any[]) {
         for (let i = 0; i < awayLineup.length; i++) {
             const player = awayLineup[i];
             const started = i < 11;
-            const minutes = started ? randomInt(70, 90) : randomInt(10, 30);
-            const goals = awayGoalsLeft > 0 && Math.random() < 0.3 ? 1 : 0;
-            awayGoalsLeft -= goals;
+            const minutes = started ? randomInt(75, 90) : randomInt(10, 35);
+            const goals = awayGoalScorers.filter(idx => idx === i).length;
 
             stats.push({
                 matchId: match.id,
@@ -273,7 +329,7 @@ function generatePlayerMatchStats(matches: any[], players: any[]) {
                 teamId: match.awayTeamId,
                 minutes,
                 goals,
-                assists: Math.random() < 0.2 ? 1 : 0,
+                assists: Math.random() < 0.15 ? 1 : 0,
                 started,
                 teamGoalsFor: match.awayScore,
                 teamGoalsAgainst: match.homeScore,
