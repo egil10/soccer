@@ -7,13 +7,14 @@
         "build": "next build",
         "start": "next start",
         "lint": "next lint",
-        "scrape": "tsx scripts/scrape.ts",
+        "scrape": "tsx scripts/scrape_fotball_no.ts",
         "generate-data": "tsx scripts/generate_realistic_data.ts",
         "analyze-data": "tsx scripts/analyze_data_quality.ts",
         "compute": "tsx scripts/compute_metrics.ts",
         "setup": "npm run generate-data && npm run compute"
     },
     "dependencies": {
+        "cheerio": "^1.1.2",
         "next": "14.0.4",
         "react": "^18.2.0",
         "react-dom": "^18.2.0"

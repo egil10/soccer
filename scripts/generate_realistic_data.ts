@@ -41,13 +41,19 @@ const CONFIG = {
     AVG_PLAYERS_PER_MATCH: 14, // Starting 11 + 3 subs per team
 };
 
-// Norwegian first names
-const FIRST_NAMES = [
+// Norwegian male first names
+const MALE_FIRST_NAMES = [
     'Ole', 'Lars', 'Per', 'Knut', 'Bjørn', 'Arne', 'Geir', 'Tor', 'Svein', 'Jan',
     'Erik', 'Hans', 'Odd', 'Rune', 'Terje', 'Kjell', 'Morten', 'Stian', 'Thomas', 'Martin',
     'Andreas', 'Magnus', 'Kristian', 'Fredrik', 'Henrik', 'Markus', 'Jonas', 'Emil', 'Tobias', 'Alexander',
+    'Sander', 'Daniel', 'Sebastian', 'Adrian', 'Mathias', 'Nikolai', 'Benjamin', 'William', 'Oliver', 'Lucas'
+];
+
+// Norwegian female first names
+const FEMALE_FIRST_NAMES = [
     'Ada', 'Emma', 'Nora', 'Sofie', 'Ingrid', 'Thea', 'Mia', 'Sara', 'Julie', 'Emilie',
-    'Amalie', 'Vilde', 'Frida', 'Mathilde', 'Maja', 'Hedda', 'Ella', 'Linnea', 'Leah', 'Oda'
+    'Amalie', 'Vilde', 'Frida', 'Mathilde', 'Maja', 'Hedda', 'Ella', 'Linnea', 'Leah', 'Oda',
+    'Selma', 'Olivia', 'Sophia', 'Tiril', 'Anna', 'Marie', 'Lilly', 'Iben', 'Nora', 'Ida'
 ];
 
 // Norwegian last names
@@ -56,11 +62,20 @@ const LAST_NAMES = [
     'Jensen', 'Karlsen', 'Johnsen', 'Pettersen', 'Eriksen', 'Berg', 'Haugen', 'Hagen',
     'Johannessen', 'Andreassen', 'Jacobsen', 'Dahl', 'Jørgensen', 'Henriksen', 'Lund', 'Halvorsen',
     'Svendsen', 'Strand', 'Solberg', 'Moen', 'Nguyen', 'Eikrem', 'Sæter', 'Pellegrino',
-    'Wolff', 'Andersson', 'Haugen', 'Berge', 'Ødegaard', 'Haaland', 'Sørloth', 'Aursnes'
+    'Wolff', 'Andersson', 'Berge', 'Ødegaard', 'Haaland', 'Sørloth', 'Aursnes', 'Thorstvedt'
 ];
 
 // Positions
 const POSITIONS = ['Goalkeeper', 'Defender', 'Midfielder', 'Forward'];
+
+// Helper function to check if team is women's team
+function isWomensTeam(league: string): boolean {
+    return league.includes('Women') ||
+        league.includes('Kvinner') ||
+        league.includes('Damer') ||
+        league.includes('Toppserien');
+}
+
 
 // Real Norwegian team names
 const REAL_TEAM_NAMES = [
@@ -132,8 +147,9 @@ function generateTeamName(index: number): string {
     return `Team ${index}`;
 }
 
-function generatePlayerName(): string {
-    const firstName = randomChoice(FIRST_NAMES);
+function generatePlayerName(isWomen: boolean): string {
+    const firstNames = isWomen ? FEMALE_FIRST_NAMES : MALE_FIRST_NAMES;
+    const firstName = randomChoice(firstNames);
     const lastName = randomChoice(LAST_NAMES);
     return `${firstName} ${lastName}`;
 }
@@ -183,10 +199,12 @@ function generatePlayers(teams: any[]) {
     let playerIndex = 0;
 
     for (const team of teams) {
+        const isWomen = isWomensTeam(team.league);
+
         for (let i = 0; i < CONFIG.PLAYERS_PER_TEAM; i++) {
             players.push({
                 id: generateId('player', playerIndex),
-                name: generatePlayerName(),
+                name: generatePlayerName(isWomen),
                 teamId: team.id,
                 position: randomChoice(POSITIONS),
                 dateOfBirth: generateBirthDate(),
