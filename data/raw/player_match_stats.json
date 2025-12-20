@@ -1,0 +1,112 @@
+[
+    {
+        "matchId": "match_001",
+        "playerId": "player_001",
+        "teamId": "team_001",
+        "minutes": 90,
+        "goals": 2,
+        "assists": 0,
+        "started": true,
+        "teamGoalsFor": 2,
+        "teamGoalsAgainst": 1
+    },
+    {
+        "matchId": "match_001",
+        "playerId": "player_004",
+        "teamId": "team_001",
+        "minutes": 90,
+        "goals": 0,
+        "assists": 1,
+        "started": true,
+        "teamGoalsFor": 2,
+        "teamGoalsAgainst": 1
+    },
+    {
+        "matchId": "match_001",
+        "playerId": "player_002",
+        "teamId": "team_002",
+        "minutes": 90,
+        "goals": 1,
+        "assists": 0,
+        "started": true,
+        "teamGoalsFor": 1,
+        "teamGoalsAgainst": 2
+    },
+    {
+        "matchId": "match_001",
+        "playerId": "player_005",
+        "teamId": "team_002",
+        "minutes": 90,
+        "goals": 0,
+        "assists": 0,
+        "started": true,
+        "teamGoalsFor": 1,
+        "teamGoalsAgainst": 2
+    },
+    {
+        "matchId": "match_002",
+        "playerId": "player_001",
+        "teamId": "team_001",
+        "minutes": 90,
+        "goals": 1,
+        "assists": 1,
+        "started": true,
+        "teamGoalsFor": 2,
+        "teamGoalsAgainst": 3
+    },
+    {
+        "matchId": "match_002",
+        "playerId": "player_004",
+        "teamId": "team_001",
+        "minutes": 90,
+        "goals": 1,
+        "assists": 0,
+        "started": true,
+        "teamGoalsFor": 2,
+        "teamGoalsAgainst": 3
+    },
+    {
+        "matchId": "match_002",
+        "playerId": "player_003",
+        "teamId": "team_003",
+        "minutes": 90,
+        "goals": 2,
+        "assists": 1,
+        "started": true,
+        "teamGoalsFor": 3,
+        "teamGoalsAgainst": 2
+    },
+    {
+        "matchId": "match_003",
+        "playerId": "player_002",
+        "teamId": "team_002",
+        "minutes": 90,
+        "goals": 1,
+        "assists": 0,
+        "started": true,
+        "teamGoalsFor": 1,
+        "teamGoalsAgainst": 1
+    },
+    {
+        "matchId": "match_003",
+        "playerId": "player_005",
+        "teamId": "team_002",
+        "minutes": 90,
+        "goals": 0,
+        "assists": 1,
+        "started": true,
+        "teamGoalsFor": 1,
+        "teamGoalsAgainst": 1
+    },
+    {
+        "matchId": "match_003",
+        "playerId": "player_003",
+        "teamId": "team_003",
+        "minutes": 90,
+        "goals": 1,
+        "assists": 0,
+        "started": true,
+        "teamGoalsFor": 1,
+        "teamGoalsAgainst": 1
+    }
+]

@@ -1,0 +1,35 @@
+[
+    {
+        "id": "match_001",
+        "homeTeamId": "team_001",
+        "awayTeamId": "team_002",
+        "date": "2024-04-15",
+        "homeScore": 2,
+        "awayScore": 1,
+        "league": "Eliteserien",
+        "season": 2024,
+        "round": 5
+    },
+    {
+        "id": "match_002",
+        "homeTeamId": "team_003",
+        "awayTeamId": "team_001",
+        "date": "2024-04-22",
+        "homeScore": 3,
+        "awayScore": 2,
+        "league": "Eliteserien",
+        "season": 2024,
+        "round": 6
+    },
+    {
+        "id": "match_003",
+        "homeTeamId": "team_002",
+        "awayTeamId": "team_003",
+        "date": "2024-04-29",
+        "homeScore": 1,
+        "awayScore": 1,
+        "league": "Eliteserien",
+        "season": 2024,
+        "round": 7
+    }
+]

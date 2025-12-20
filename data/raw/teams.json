@@ -1,0 +1,20 @@
+[
+    {
+        "id": "team_001",
+        "name": "Rosenborg BK",
+        "league": "Eliteserien",
+        "season": 2024
+    },
+    {
+        "id": "team_002",
+        "name": "Molde FK",
+        "league": "Eliteserien",
+        "season": 2024
+    },
+    {
+        "id": "team_003",
+        "name": "Bodø/Glimt",
+        "league": "Eliteserien",
+        "season": 2024
+    }
+]
