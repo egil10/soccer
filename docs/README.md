@@ -25,6 +25,9 @@ Start here if you're new to the project:
 | **[Data Schemas](DATA_SCHEMAS.md)** | JSON format specifications | Developers |
 | **[Scraper Guide](SCRAPER_GUIDE.md)** | Data collection setup | Data Engineers |
 | **[Project Structure](PROJECT_STRUCTURE.md)** | File organization | Developers |
+| **[Project Overview](PROJECT_OVERVIEW.md)** | Comprehensive project summary | Everyone |
+| **[Production Data Summary](PRODUCTION_DATA_SUMMARY.md)** | Data generation details | Developers |
+| **[Cleanup Summary](CLEANUP_SUMMARY.md)** | Repository reorganization | Developers |
 
 ### Additional Resources
 
