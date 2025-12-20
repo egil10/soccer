@@ -1,20 +1,842 @@
 [
   {
-    "id": "team_001",
-    "name": "Rosenborg BK",
+    "id": "team_000000",
+    "name": "FK",
     "league": "Eliteserien",
     "season": 2024
   },
   {
-    "id": "team_002",
-    "name": "Molde FK",
+    "id": "team_000001",
+    "name": "IL",
     "league": "Eliteserien",
     "season": 2024
   },
   {
-    "id": "team_003",
+    "id": "team_000002",
+    "name": "SK",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000003",
+    "name": "IF",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000004",
+    "name": "IK",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000005",
+    "name": "Stabæk",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000006",
+    "name": "Vålerenga",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000007",
+    "name": "Lillestrøm",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000008",
+    "name": "Rosenborg",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000009",
+    "name": "Molde",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000010",
     "name": "Bodø/Glimt",
     "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000011",
+    "name": "Tromsø",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000012",
+    "name": "Viking",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000013",
+    "name": "Brann",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000014",
+    "name": "Haugesund",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000015",
+    "name": "Sarpsborg",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000016",
+    "name": "Strømsgodset",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000017",
+    "name": "Odd",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000018",
+    "name": "Sandefjord",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000019",
+    "name": "Aalesund",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000020",
+    "name": "Kristiansund",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000021",
+    "name": "Mjøndalen",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000022",
+    "name": "Lillestrøm FK",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000023",
+    "name": "Kristiansund BK",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000024",
+    "name": "Stabæk Fotball",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000025",
+    "name": "Sarpsborg BK",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000026",
+    "name": "Kristiansund City",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000027",
+    "name": "Kristiansund BK",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000028",
+    "name": "Rosenborg City",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000029",
+    "name": "Rosenborg City",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000030",
+    "name": "Haugesund TIL",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000031",
+    "name": "Odd BK",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000032",
+    "name": "Bodø/Glimt 08",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000033",
+    "name": "Haugesund FK",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000034",
+    "name": "Brann FK",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000035",
+    "name": "Sarpsborg IL",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000036",
+    "name": "IL United",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000037",
+    "name": "Brann United",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000038",
+    "name": "Sarpsborg 08",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000039",
+    "name": "Vålerenga City",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000040",
+    "name": "Rosenborg IL",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000041",
+    "name": "IL TIL",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000042",
+    "name": "Rosenborg United",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000043",
+    "name": "Kristiansund BK",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000044",
+    "name": "Vålerenga United",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000045",
+    "name": "Strømsgodset BK",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000046",
+    "name": "Odd 08",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000047",
+    "name": "Lillestrøm BK",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000048",
+    "name": "Rosenborg TIL",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000049",
+    "name": "IK FK",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000050",
+    "name": "Odd United",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000051",
+    "name": "Tromsø City",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000052",
+    "name": "Tromsø United",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000053",
+    "name": "Viking United",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000054",
+    "name": "Kristiansund City",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000055",
+    "name": "Molde FK",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000056",
+    "name": "SK FK",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000057",
+    "name": "Tromsø Fotball",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000058",
+    "name": "Lillestrøm BK",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000059",
+    "name": "FK IL",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000060",
+    "name": "Stabæk 08",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000061",
+    "name": "Molde BK",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000062",
+    "name": "Mjøndalen TIL",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000063",
+    "name": "FK Fotball",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000064",
+    "name": "Sarpsborg United",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000065",
+    "name": "IK IL",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000066",
+    "name": "Rosenborg United",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000067",
+    "name": "IL City",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000068",
+    "name": "Strømsgodset United",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000069",
+    "name": "Rosenborg United",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000070",
+    "name": "IK United",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000071",
+    "name": "Molde IL",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000072",
+    "name": "IL IL",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000073",
+    "name": "Brann BK",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000074",
+    "name": "Aalesund FK",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000075",
+    "name": "Kristiansund 08",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000076",
+    "name": "Vålerenga IL",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000077",
+    "name": "Mjøndalen TIL",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000078",
+    "name": "Odd IL",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000079",
+    "name": "Molde Fotball",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000080",
+    "name": "IF IL",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000081",
+    "name": "Vålerenga City",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000082",
+    "name": "Mjøndalen United",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000083",
+    "name": "Molde TIL",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000084",
+    "name": "Molde BK",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000085",
+    "name": "Tromsø Fotball",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000086",
+    "name": "Molde City",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000087",
+    "name": "Haugesund Fotball",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000088",
+    "name": "Kristiansund 08",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000089",
+    "name": "Kristiansund 08",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000090",
+    "name": "Aalesund 08",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000091",
+    "name": "IF United",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000092",
+    "name": "Vålerenga City",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000093",
+    "name": "Sarpsborg United",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000094",
+    "name": "Sandefjord United",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000095",
+    "name": "Tromsø City",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000096",
+    "name": "Sarpsborg IL",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000097",
+    "name": "SK Fotball",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000098",
+    "name": "Mjøndalen Fotball",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000099",
+    "name": "Stabæk IL",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000100",
+    "name": "FK City",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000101",
+    "name": "Odd City",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000102",
+    "name": "FK FK",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000103",
+    "name": "Vålerenga City",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000104",
+    "name": "Bodø/Glimt 08",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000105",
+    "name": "Strømsgodset TIL",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000106",
+    "name": "Haugesund TIL",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000107",
+    "name": "Viking 08",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000108",
+    "name": "FK IL",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000109",
+    "name": "IL City",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000110",
+    "name": "IF TIL",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000111",
+    "name": "Sandefjord 08",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000112",
+    "name": "Kristiansund FK",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000113",
+    "name": "Bodø/Glimt IL",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000114",
+    "name": "Rosenborg FK",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000115",
+    "name": "IF BK",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000116",
+    "name": "Molde 08",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000117",
+    "name": "IF 08",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000118",
+    "name": "Viking IL",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000119",
+    "name": "Strømsgodset Fotball",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000120",
+    "name": "Lillestrøm BK",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000121",
+    "name": "Aalesund Fotball",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000122",
+    "name": "Lillestrøm TIL",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000123",
+    "name": "Mjøndalen BK",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000124",
+    "name": "Odd Fotball",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000125",
+    "name": "Sarpsborg 08",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000126",
+    "name": "IF BK",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000127",
+    "name": "SK TIL",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000128",
+    "name": "IK 08",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000129",
+    "name": "Rosenborg TIL",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000130",
+    "name": "Stabæk City",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000131",
+    "name": "Kristiansund FK",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000132",
+    "name": "Molde BK",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000133",
+    "name": "Stabæk BK",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000134",
+    "name": "Sandefjord Fotball",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000135",
+    "name": "Rosenborg FK",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000136",
+    "name": "Bodø/Glimt 08",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000137",
+    "name": "IL FK",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000138",
+    "name": "IK BK",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000139",
+    "name": "Kristiansund United",
+    "league": "1. divisjon (Women)",
     "season": 2024
   }
 ]

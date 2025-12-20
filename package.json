@@ -8,8 +8,9 @@
         "start": "next start",
         "lint": "next lint",
         "scrape": "tsx scripts/scrape.ts",
+        "generate-data": "tsx scripts/generate_realistic_data.ts",
         "compute": "tsx scripts/compute_metrics.ts",
-        "setup": "npm run scrape && npm run compute"
+        "setup": "npm run generate-data && npm run compute"
     },
     "dependencies": {
         "next": "14.0.4",
