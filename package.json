@@ -7,7 +7,9 @@
         "build": "next build",
         "start": "next start",
         "lint": "next lint",
-        "compute": "tsx scripts/compute_metrics.ts"
+        "scrape": "tsx scripts/scrape.ts",
+        "compute": "tsx scripts/compute_metrics.ts",
+        "setup": "npm run scrape && npm run compute"
     },
     "dependencies": {
         "next": "14.0.4",
