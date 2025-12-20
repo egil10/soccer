@@ -4,13 +4,37 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
+/* ============================================================================
+   DESIGN SYSTEM
+   Ultra-modern, editorial, calm
+   Inspired by: FotMob, ChatGPT, Grok, Antigravity
+   ============================================================================ */
+
 :root {
-  --color-accent: #2563eb;
-  --color-text: #0a0a0a;
-  --color-text-muted: #525252;
-  --color-border: #e5e5e5;
+  /* Colors - Minimal palette */
   --color-bg: #ffffff;
+  --color-text: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-text-tertiary: #94a3b8;
+  --color-accent: #0ea5e9;
+  /* Muted blue - used sparingly */
+  --color-border: #f1f5f9;
+  --color-hover: #f8fafc;
+
+  /* Spacing - Generous */
+  --space-section: 6rem;
+  --space-content: 3rem;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --max-width: 1100px;
 }
+
+/* ============================================================================
+   RESET & BASE
+   ============================================================================ */
 
 * {
   box-sizing: border-box;
@@ -22,201 +46,424 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   background: var(--color-bg);
   color: var(--color-text);
-  line-height: 1.6;
+  line-height: 1.7;
+  font-weight: 400;
 }
 
-/* Typography */
-h1, h2, h3, h4, h5, h6 {
+/* ============================================================================
+   TYPOGRAPHY - Typography does the heavy lifting
+   ============================================================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 600;
-  line-height: 1.2;
-  margin-bottom: 0.5em;
-}
-
-h1 {
-  font-size: 3rem;
-  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
   letter-spacing: -0.02em;
 }
 
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
 h2 {
-  font-size: 2rem;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: 0.75rem;
 }
 
 h3 {
   font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+h4 {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
 }
 
 p {
-  margin-bottom: 1em;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+  max-width: 65ch;
 }
 
 a {
   color: var(--color-accent);
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 150ms ease;
 }
 
 a:hover {
   opacity: 0.7;
 }
 
-/* Layout utilities */
+/* ============================================================================
+   LAYOUT - Whitespace is a feature
+   ============================================================================ */
+
 .container {
-  max-width: 1200px;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 2rem;
 }
 
 .section {
-  padding: 4rem 0;
+  padding: var(--space-section) 0;
 }
 
-/* Button */
-.btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background: var(--color-accent);
-  color: white;
-  border: none;
-  border-radius: 0.375rem;
+.section-tight {
+  padding: var(--space-content) 0;
+}
+
+/* Vertical spacing between major sections */
+.section+.section {
+  border-top: 1px solid var(--color-border);
+}
+
+/* ============================================================================
+   NAVIGATION - Simple, text-based
+   ============================================================================ */
+
+nav {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4rem;
+}
+
+nav a {
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
   font-weight: 500;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
+  padding: 0.5rem 1rem;
+  transition: color 150ms ease;
 }
 
-.btn:hover {
-  opacity: 0.9;
+nav a:hover {
+  color: var(--color-text);
+  opacity: 1;
+}
+
+nav a.active {
+  color: var(--color-text);
+}
+
+/* ============================================================================
+   BUTTONS - Text-first, minimal
+   ============================================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 150ms ease;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--color-text);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--color-text-secondary);
 }
 
 .btn-secondary {
   background: transparent;
-  color: var(--color-text);
+  color: var(--color-text-secondary);
   border: 1px solid var(--color-border);
 }
 
 .btn-secondary:hover {
-  background: #f5f5f5;
-  opacity: 1;
+  background: var(--color-hover);
+  border-color: var(--color-text-tertiary);
 }
 
-/* Card */
-.card {
-  background: white;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  padding: 1.5rem;
-  transition: box-shadow 0.2s ease;
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
 }
 
-.card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+.btn-ghost:hover {
+  background: var(--color-hover);
 }
 
-/* Table */
+/* ============================================================================
+   TABLES - Editorial, readable, calm
+   ============================================================================ */
+
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
+  margin: 2rem 0;
 }
 
 thead {
-  border-bottom: 2px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 th {
   text-align: left;
   font-weight: 600;
-  padding: 0.75rem 1rem;
-  color: var(--color-text);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1rem 0.75rem;
+  color: var(--color-text-tertiary);
+}
+
+th.numeric {
+  text-align: right;
 }
 
 td {
-  padding: 0.75rem 1rem;
+  padding: 1.25rem 0.75rem;
   border-bottom: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  color: var(--color-text);
+}
+
+td.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+td.secondary {
+  color: var(--color-text-secondary);
+}
+
+tbody tr {
+  transition: background 150ms ease;
 }
 
 tbody tr:hover {
-  background: #fafafa;
+  background: var(--color-hover);
 }
 
-/* Input */
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============================================================================
+   FORMS - Clean, minimal
+   ============================================================================ */
+
 input[type="text"],
-input[type="search"] {
+input[type="search"],
+input[type="email"] {
   width: 100%;
   padding: 0.75rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
-  font-size: 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
   font-family: inherit;
-  transition: border-color 0.2s ease;
+  color: var(--color-text);
+  background: var(--color-bg);
+  transition: border-color 150ms ease;
 }
 
 input:focus {
   outline: none;
-  border-color: var(--color-accent);
+  border-color: var(--color-text-tertiary);
 }
 
-/* Stat display */
-.stat-grid {
+input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+/* ============================================================================
+   METRICS - Big numbers, clear labels
+   ============================================================================ */
+
+.metric-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-  margin: 2rem 0;
+  gap: 3rem;
+  margin: 3rem 0;
 }
 
-.stat-card {
-  text-align: center;
-  padding: 2rem 1rem;
+.metric {
+  text-align: left;
 }
 
-.stat-value {
-  font-size: 2.5rem;
+.metric-value {
+  font-size: 3.5rem;
   font-weight: 700;
-  color: var(--color-accent);
+  line-height: 1;
+  color: var(--color-text);
   display: block;
   margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
 }
 
-.stat-label {
+.metric-label {
   font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-muted);
+  color: var(--color-text-tertiary);
   font-weight: 500;
 }
 
-/* Responsive */
+/* ============================================================================
+   CARDS - Flat, borderless or near-invisible
+   ============================================================================ */
+
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  transition: border-color 150ms ease;
+}
+
+.card:hover {
+  border-color: var(--color-text-tertiary);
+}
+
+.card-flat {
+  background: var(--color-bg);
+  border: none;
+  padding: 2rem 0;
+}
+
+/* ============================================================================
+   BADGES & LABELS - Minimal
+   ============================================================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  background: var(--color-hover);
+  color: var(--color-text-secondary);
+}
+
+.badge-accent {
+  background: rgba(14, 165, 233, 0.1);
+  color: var(--color-accent);
+}
+
+/* ============================================================================
+   UTILITIES
+   ============================================================================ */
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-tertiary {
+  color: var(--color-text-tertiary);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 3rem 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stack-lg {
+  gap: 2rem;
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.inline-sm {
+  gap: 0.5rem;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
 @media (max-width: 768px) {
-  h1 {
-    font-size: 2rem;
+  :root {
+    --space-section: 3rem;
+    --space-content: 2rem;
   }
-  
-  h2 {
-    font-size: 1.5rem;
-  }
-  
+
   .container {
-    padding: 0 1rem;
+    padding: 0 1.25rem;
   }
-  
-  .section {
-    padding: 2rem 0;
+
+  h1 {
+    font-size: 2.5rem;
   }
-  
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  .metric-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .metric-value {
+    font-size: 2.5rem;
+  }
+
   table {
     font-size: 0.875rem;
   }
-  
-  th, td {
-    padding: 0.5rem;
+
+  th,
+  td {
+    padding: 0.75rem 0.5rem;
   }
+}
+
+/* ============================================================================
+   FOOTER - Minimal
+   ============================================================================ */
+
+footer {
+  border-top: 1px solid var(--color-border);
+  padding: 2rem 0;
+  margin-top: var(--space-section);
+}
+
+footer p {
+  font-size: 0.875rem;
+  color: var(--color-text-tertiary);
+  text-align: center;
 }
