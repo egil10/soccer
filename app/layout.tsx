@@ -1,49 +1,33 @@
-import './globals.css'
-import type { Metadata } from 'next'
-import Link from 'next/link'
+import './globals.css';
+import type { Metadata } from 'next';
+import Nav from './components/Nav';
 
 export const metadata: Metadata = {
-    title: 'Football Analytics',
-    description: 'Data-driven insights into player performance and team dynamics',
-}
+    title: {
+        default: 'Pitch Analytics',
+        template: '%s · Pitch Analytics',
+    },
+    description:
+        'Data-driven insights into Norwegian football — player impact, team dynamics, and advanced metrics.',
+};
 
 export default function RootLayout({
     children,
 }: {
-    children: React.ReactNode
+    children: React.ReactNode;
 }) {
     return (
         <html lang="en">
             <body>
-                {/* Navigation - Simple, text-based, minimal */}
-                <nav>
-                    <div className="container">
-                        <Link href="/" style={{ fontSize: '0.9375rem', fontWeight: '600', color: 'var(--color-text)' }}>
-                            Football Analytics
-                        </Link>
-                        <div style={{ display: 'flex', gap: '0.5rem' }}>
-                            <Link href="/players">
-                                Players
-                            </Link>
-                            <Link href="/teams">
-                                Teams
-                            </Link>
-                        </div>
-                    </div>
-                </nav>
-
-                {/* Main content */}
+                <Nav />
                 <main>{children}</main>
-
-                {/* Footer - Minimal */}
-                <footer>
+                <footer className="site-footer">
                     <div className="container">
-                        <p>
-                            Football Analytics · Norwegian Football Data · 2024
-                        </p>
+                        <p>Pitch Analytics · Norwegian football data · 2024 season</p>
+                        <p>Team Impact · +/− per 90 · Z-scores</p>
                     </div>
                 </footer>
             </body>
         </html>
-    )
+    );
 }

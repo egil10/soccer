@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 
 interface PlayerStat {
@@ -9,6 +9,7 @@ interface PlayerStat {
     teamName: string;
     matchesPlayed: number;
     totalGoals: number;
+    totalAssists: number;
     totalMinutes: number;
     goalsPerMatch: number;
     plusMinusPer90: number;
@@ -20,34 +21,45 @@ interface PlayersClientProps {
     players: PlayerStat[];
 }
 
-type SortField = 'playerName' | 'totalMinutes' | 'totalGoals' | 'teamImpact';
+type SortField =
+    | 'playerName'
+    | 'totalMinutes'
+    | 'totalGoals'
+    | 'totalAssists'
+    | 'teamImpact'
+    | 'plusMinusPer90';
+
+const PAGE_SIZE = 50;
 
 export default function PlayersClient({ players }: PlayersClientProps) {
     const [searchTerm, setSearchTerm] = useState('');
     const [sortField, setSortField] = useState<SortField>('teamImpact');
     const [sortDesc, setSortDesc] = useState(true);
+    const [regularsOnly, setRegularsOnly] = useState(false);
+    const [page, setPage] = useState(0);
 
     const filteredAndSorted = useMemo(() => {
         let result = [...players];
 
-        // Filter by search term
         if (searchTerm) {
             const term = searchTerm.toLowerCase();
-            result = result.filter(p =>
-                p.playerName.toLowerCase().includes(term) ||
-                p.teamName.toLowerCase().includes(term)
+            result = result.filter(
+                (p) =>
+                    p.playerName.toLowerCase().includes(term) ||
+                    p.teamName.toLowerCase().includes(term)
             );
         }
 
-        // Sort
+        if (regularsOnly) {
+            result = result.filter((p) => p.qualified && p.totalMinutes >= 900);
+        }
+
         result.sort((a, b) => {
             const aVal = a[sortField];
             const bVal = b[sortField];
 
             if (typeof aVal === 'string' && typeof bVal === 'string') {
-                return sortDesc
-                    ? bVal.localeCompare(aVal)
-                    : aVal.localeCompare(bVal);
+                return sortDesc ? bVal.localeCompare(aVal) : aVal.localeCompare(bVal);
             }
 
             return sortDesc
@@ -56,7 +68,14 @@ export default function PlayersClient({ players }: PlayersClientProps) {
         });
 
         return result;
-    }, [players, searchTerm, sortField, sortDesc]);
+    }, [players, searchTerm, sortField, sortDesc, regularsOnly]);
+
+    const pageCount = Math.max(1, Math.ceil(filteredAndSorted.length / PAGE_SIZE));
+    const safePage = Math.min(page, pageCount - 1);
+    const pageRows = filteredAndSorted.slice(
+        safePage * PAGE_SIZE,
+        safePage * PAGE_SIZE + PAGE_SIZE
+    );
 
     const handleSort = (field: SortField) => {
         if (sortField === field) {
@@ -65,112 +84,192 @@ export default function PlayersClient({ players }: PlayersClientProps) {
             setSortField(field);
             setSortDesc(true);
         }
+        setPage(0);
     };
 
     const SortIndicator = ({ field }: { field: SortField }) => {
         if (sortField !== field) return null;
-        return <span className="ml-1">{sortDesc ? '↓' : '↑'}</span>;
+        return <span style={{ marginLeft: 4 }}>{sortDesc ? '↓' : '↑'}</span>;
     };
 
     return (
-        <div className="container mx-auto px-4 py-8">
-            <h1 className="mb-8">Players</h1>
+        <div className="container page">
+            <header className="page-header">
+                <h1>Players</h1>
+                <p>Search the full dataset. Sort by impact, goals, minutes, or +/− per 90.</p>
+            </header>
 
-            {/* Search and Controls */}
-            <div className="mb-6 flex flex-col sm:flex-row gap-4">
-                <div className="flex-1">
+            <div className="toolbar">
+                <div className="search-field">
                     <input
                         type="search"
-                        placeholder="Search by player or team name..."
+                        placeholder="Search player or team…"
                         value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full"
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setPage(0);
+                        }}
                     />
                 </div>
-                <div className="flex gap-2">
-                    <button
-                        onClick={() => handleSort('totalMinutes')}
-                        className={`btn-secondary ${sortField === 'totalMinutes' ? 'bg-gray-100' : ''}`}
-                    >
-                        Minutes <SortIndicator field="totalMinutes" />
-                    </button>
-                    <button
-                        onClick={() => handleSort('totalGoals')}
-                        className={`btn-secondary ${sortField === 'totalGoals' ? 'bg-gray-100' : ''}`}
-                    >
-                        Goals <SortIndicator field="totalGoals" />
-                    </button>
-                    <button
-                        onClick={() => handleSort('teamImpact')}
-                        className={`btn-secondary ${sortField === 'teamImpact' ? 'bg-gray-100' : ''}`}
-                    >
-                        Team Impact <SortIndicator field="teamImpact" />
-                    </button>
-                </div>
+                <button
+                    type="button"
+                    className={`btn btn-secondary ${regularsOnly ? 'is-active' : ''}`}
+                    onClick={() => {
+                        setRegularsOnly(!regularsOnly);
+                        setPage(0);
+                    }}
+                >
+                    Regulars (900+ min)
+                </button>
+                <button
+                    type="button"
+                    className={`btn btn-secondary ${sortField === 'teamImpact' ? 'is-active' : ''}`}
+                    onClick={() => handleSort('teamImpact')}
+                >
+                    Impact <SortIndicator field="teamImpact" />
+                </button>
+                <button
+                    type="button"
+                    className={`btn btn-secondary ${sortField === 'totalGoals' ? 'is-active' : ''}`}
+                    onClick={() => handleSort('totalGoals')}
+                >
+                    Goals <SortIndicator field="totalGoals" />
+                </button>
+                <button
+                    type="button"
+                    className={`btn btn-secondary ${sortField === 'totalMinutes' ? 'is-active' : ''}`}
+                    onClick={() => handleSort('totalMinutes')}
+                >
+                    Minutes <SortIndicator field="totalMinutes" />
+                </button>
             </div>
 
-            {/* Results count */}
-            <p className="text-sm text-gray-500 mb-4">
-                Showing {filteredAndSorted.length} of {players.length} players
+            <p className="meta-line">
+                Showing {pageRows.length} of {filteredAndSorted.length.toLocaleString()} players
+                {filteredAndSorted.length !== players.length
+                    ? ` (filtered from ${players.length.toLocaleString()})`
+                    : ''}
             </p>
 
-            {/* Players Table */}
-            <div className="card overflow-x-auto">
+            <div className="table-wrap">
                 <table>
                     <thead>
                         <tr>
                             <th
-                                className="cursor-pointer hover:text-accent"
+                                className="sortable"
                                 onClick={() => handleSort('playerName')}
                             >
                                 Player <SortIndicator field="playerName" />
                             </th>
                             <th>Team</th>
-                            <th className="text-right">Matches</th>
-                            <th className="text-right">Goals</th>
-                            <th className="text-right">Minutes</th>
-                            <th className="text-right">G/Match</th>
-                            <th className="text-right">+/- per 90</th>
-                            <th className="text-right">Team Impact</th>
+                            <th className="numeric">MP</th>
+                            <th
+                                className="numeric sortable"
+                                onClick={() => handleSort('totalGoals')}
+                            >
+                                G <SortIndicator field="totalGoals" />
+                            </th>
+                            <th
+                                className="numeric sortable"
+                                onClick={() => handleSort('totalAssists')}
+                            >
+                                A <SortIndicator field="totalAssists" />
+                            </th>
+                            <th
+                                className="numeric sortable"
+                                onClick={() => handleSort('totalMinutes')}
+                            >
+                                Min <SortIndicator field="totalMinutes" />
+                            </th>
+                            <th
+                                className="numeric sortable"
+                                onClick={() => handleSort('plusMinusPer90')}
+                            >
+                                +/−90 <SortIndicator field="plusMinusPer90" />
+                            </th>
+                            <th
+                                className="numeric sortable"
+                                onClick={() => handleSort('teamImpact')}
+                            >
+                                Impact <SortIndicator field="teamImpact" />
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
-                        {filteredAndSorted.map((player) => (
+                        {pageRows.map((player) => (
                             <tr key={player.playerId}>
                                 <td>
-                                    <Link
-                                        href={`/player/${player.playerId}`}
-                                        className="font-medium text-gray-900 hover:text-accent"
-                                    >
+                                    <Link href={`/player/${player.playerId}`} style={{ fontWeight: 550 }}>
                                         {player.playerName}
                                     </Link>
                                     {!player.qualified && (
-                                        <span className="ml-2 text-xs text-gray-400" title="< 20% team minutes">
+                                        <span className="text-tertiary" title="Not qualified for Team Impact">
+                                            {' '}
                                             *
                                         </span>
                                     )}
                                 </td>
-                                <td className="text-gray-600">{player.teamName}</td>
-                                <td className="text-right">{player.matchesPlayed}</td>
-                                <td className="text-right font-medium">{player.totalGoals}</td>
-                                <td className="text-right">{player.totalMinutes.toLocaleString()}</td>
-                                <td className="text-right">{player.goalsPerMatch.toFixed(2)}</td>
-                                <td className="text-right">
-                                    <span className={player.plusMinusPer90 >= 0 ? 'text-green-600' : 'text-red-600'}>
-                                        {player.plusMinusPer90 > 0 ? '+' : ''}{player.plusMinusPer90.toFixed(2)}
-                                    </span>
+                                <td className="secondary">{player.teamName}</td>
+                                <td className="numeric">{player.matchesPlayed}</td>
+                                <td className="numeric score">{player.totalGoals}</td>
+                                <td className="numeric secondary">{player.totalAssists ?? 0}</td>
+                                <td className="numeric secondary">
+                                    {player.totalMinutes.toLocaleString()}
                                 </td>
-                                <td className="text-right font-medium">
-                                    {player.qualified ? player.teamImpact.toFixed(2) : '—'}
+                                <td
+                                    className={`numeric score ${
+                                        player.plusMinusPer90 >= 0 ? 'stat-positive' : 'stat-negative'
+                                    }`}
+                                >
+                                    {player.plusMinusPer90 > 0 ? '+' : ''}
+                                    {player.plusMinusPer90.toFixed(2)}
+                                </td>
+                                <td className="numeric score">
+                                    {player.qualified ? (
+                                        <span className="text-accent">{player.teamImpact.toFixed(2)}</span>
+                                    ) : (
+                                        '—'
+                                    )}
                                 </td>
                             </tr>
                         ))}
+                        {pageRows.length === 0 && (
+                            <tr>
+                                <td colSpan={8} className="secondary" style={{ padding: '2rem' }}>
+                                    No players match your filters.
+                                </td>
+                            </tr>
+                        )}
                     </tbody>
                 </table>
             </div>
 
-            <p className="text-sm text-gray-500 mt-4">
-                * Players with less than 20% of team minutes are not qualified for Team Impact calculation
+            <div className="pagination">
+                <p className="meta-line" style={{ margin: 0 }}>
+                    Page {safePage + 1} of {pageCount}
+                </p>
+                <div className="inline-sm inline">
+                    <button
+                        type="button"
+                        className="btn btn-secondary"
+                        disabled={safePage === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                    >
+                        Previous
+                    </button>
+                    <button
+                        type="button"
+                        className="btn btn-secondary"
+                        disabled={safePage >= pageCount - 1}
+                        onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
+                    >
+                        Next
+                    </button>
+                </div>
+            </div>
+
+            <p className="meta-line" style={{ marginTop: '1.5rem' }}>
+                * Players below the qualification threshold are excluded from Team Impact.
             </p>
         </div>
     );

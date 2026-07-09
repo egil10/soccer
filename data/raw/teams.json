@@ -1,1 +1,842 @@
-[]
+[
+  {
+    "id": "team_000000",
+    "name": "Rosenborg BK",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000001",
+    "name": "Molde FK",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000002",
+    "name": "Bodø/Glimt",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000003",
+    "name": "Vålerenga Fotball",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000004",
+    "name": "Lillestrøm SK",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000005",
+    "name": "Viking FK",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000006",
+    "name": "Brann",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000007",
+    "name": "Tromsø IL",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000008",
+    "name": "Haugesund",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000009",
+    "name": "Sarpsborg 08",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000010",
+    "name": "Strømsgodset",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000011",
+    "name": "Odd",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000012",
+    "name": "Sandefjord Fotball",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000013",
+    "name": "Aalesunds FK",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000014",
+    "name": "Kristiansund BK",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000015",
+    "name": "Stabæk",
+    "league": "Eliteserien",
+    "season": 2024
+  },
+  {
+    "id": "team_000016",
+    "name": "Mjøndalen IF",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000017",
+    "name": "Sogndal Fotball",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000018",
+    "name": "Ranheim Fotball",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000019",
+    "name": "Raufoss IL",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000020",
+    "name": "Åsane Fotball",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000021",
+    "name": "Kongsvinger IL",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000022",
+    "name": "Lyn 1896",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000023",
+    "name": "Levanger FK",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000024",
+    "name": "Bryne FK",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000025",
+    "name": "Egersunds IK",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000026",
+    "name": "Sandnes Ulf",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000027",
+    "name": "Start",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000028",
+    "name": "Fredrikstad FK",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000029",
+    "name": "HamKam",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000030",
+    "name": "Moss FK",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000031",
+    "name": "Stjørdals-Blink",
+    "league": "OBOS-ligaen",
+    "season": 2024
+  },
+  {
+    "id": "team_000032",
+    "name": "Grorud IL",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000033",
+    "name": "Hødd",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000034",
+    "name": "Strømmen IF",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000035",
+    "name": "Ullensaker/Kisa",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000036",
+    "name": "Skeid",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000037",
+    "name": "Vard Haugesund",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000038",
+    "name": "Sotra SK",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000039",
+    "name": "Nest-Sotra",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000040",
+    "name": "Florø SK",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000041",
+    "name": "Brattvåg IL",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000042",
+    "name": "Tromsdalen UIL",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000043",
+    "name": "Alta IF",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000044",
+    "name": "Kjelsås IL",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000045",
+    "name": "Eidsvold Turn",
+    "league": "2. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000046",
+    "name": "Asker",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000047",
+    "name": "Follo FK",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000048",
+    "name": "Notodden FK",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000049",
+    "name": "Jerv",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000050",
+    "name": "Arendal Fotball",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000051",
+    "name": "Vindbjart FK",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000052",
+    "name": "Flekkerøy IL",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000053",
+    "name": "Mandalskameratene",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000054",
+    "name": "Vidar",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000055",
+    "name": "Sola FK",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000056",
+    "name": "Bryne FK 2",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000057",
+    "name": "Åkra IL",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000058",
+    "name": "Stord IL",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000059",
+    "name": "Fyllingsdalen",
+    "league": "2. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000060",
+    "name": "Frigg Oslo FK",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000061",
+    "name": "Nordstrand IF",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000062",
+    "name": "Bærum SK",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000063",
+    "name": "Stabæk 2",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000064",
+    "name": "Oppsal IF",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000065",
+    "name": "Lokomotiv Oslo",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000066",
+    "name": "Flint Fotball",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000067",
+    "name": "Kvik Halden",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000068",
+    "name": "Sarpsborg 08 2",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000069",
+    "name": "Fredrikstad 2",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000070",
+    "name": "Moss 2",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000071",
+    "name": "Askim IF",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000072",
+    "name": "Elverum Fotball",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000073",
+    "name": "Gjøvik-Lyn",
+    "league": "3. divisjon Avd. 1",
+    "season": 2024
+  },
+  {
+    "id": "team_000074",
+    "name": "Raufoss 2",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000075",
+    "name": "Lillehammer FK",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000076",
+    "name": "Hamar IL",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000077",
+    "name": "Brumunddal Fotball",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000078",
+    "name": "Træff SK",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000079",
+    "name": "Strindheim IL",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000080",
+    "name": "Nardo FK",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000081",
+    "name": "Byåsen IL",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000082",
+    "name": "Rosenborg 2",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000083",
+    "name": "Ranheim 2",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000084",
+    "name": "Molde 2",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000085",
+    "name": "Kristiansund 2",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000086",
+    "name": "Aalesund 2",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000087",
+    "name": "Hødd 2",
+    "league": "3. divisjon Avd. 2",
+    "season": 2024
+  },
+  {
+    "id": "team_000088",
+    "name": "Stryn TIL",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000089",
+    "name": "Ørsta IL",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000090",
+    "name": "Førde IL",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000091",
+    "name": "Sogndal 2",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000092",
+    "name": "Voss FK",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000093",
+    "name": "Åsane 2",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000094",
+    "name": "Brann 2",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000095",
+    "name": "Nest-Sotra 2",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000096",
+    "name": "Fyllingsdalen 2",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000097",
+    "name": "Stord 2",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000098",
+    "name": "Haugesund 2",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000099",
+    "name": "Viking 2",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000100",
+    "name": "Bryne 2",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000101",
+    "name": "Sandnes Ulf 2",
+    "league": "3. divisjon Avd. 3",
+    "season": 2024
+  },
+  {
+    "id": "team_000102",
+    "name": "Egersund 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000103",
+    "name": "Vidar 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000104",
+    "name": "Start 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000105",
+    "name": "Arendal 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000106",
+    "name": "Odd 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000107",
+    "name": "Pors Grenland",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000108",
+    "name": "Sandefjord 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000109",
+    "name": "Strømsgodset 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000110",
+    "name": "Mjøndalen 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000111",
+    "name": "Lillestrøm 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000112",
+    "name": "Vålerenga 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000113",
+    "name": "Lyn 2",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000114",
+    "name": "Rosenborg Kvinner",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000115",
+    "name": "Vålerenga Damer",
+    "league": "3. divisjon Avd. 4",
+    "season": 2024
+  },
+  {
+    "id": "team_000116",
+    "name": "LSK Kvinner",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000117",
+    "name": "Brann Kvinner",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000118",
+    "name": "Arna-Bjørnar",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000119",
+    "name": "Kolbotn IL",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000120",
+    "name": "Sandviken IL",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000121",
+    "name": "Klepp IL",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000122",
+    "name": "Avaldsnes IL",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000123",
+    "name": "Amazon Grimstad",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000124",
+    "name": "Lyn Kvinner",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000125",
+    "name": "Stabæk Kvinner",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000126",
+    "name": "Asker Fotball Damer",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000127",
+    "name": "Røa IL",
+    "league": "Toppserien (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000128",
+    "name": "Grand Bodø",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000129",
+    "name": "Medkila IL",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000130",
+    "name": "Fart IL",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000131",
+    "name": "Fortuna Ålesund",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000132",
+    "name": "Kattem IL",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000133",
+    "name": "Trondheims-Ørn",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000134",
+    "name": "Bærum SK A",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000135",
+    "name": "Sandnes Ulf 2 A",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000136",
+    "name": "Sogndal 2 A",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000137",
+    "name": "Sotra SK A",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000138",
+    "name": "Raufoss IL A",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  },
+  {
+    "id": "team_000139",
+    "name": "Jerv A",
+    "league": "1. divisjon (Women)",
+    "season": 2024
+  }
+]

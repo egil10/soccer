@@ -148,11 +148,15 @@ function computeMetrics(): void {
         playerStatsMap.get(stat.playerId)!.push(stat);
     }
 
-    // Calculate team total minutes (for qualification threshold)
+    // Team total player-minutes (for share display)
     const teamTotalMinutes = new Map<string, number>();
+    // Unique matches per team (for qualification: share of available pitch time)
+    const teamMatchIds = new Map<string, Set<string>>();
     for (const stat of playerMatchStats) {
         const current = teamTotalMinutes.get(stat.teamId) || 0;
         teamTotalMinutes.set(stat.teamId, current + stat.minutes);
+        if (!teamMatchIds.has(stat.teamId)) teamMatchIds.set(stat.teamId, new Set());
+        teamMatchIds.get(stat.teamId)!.add(stat.matchId);
     }
 
     console.log('🧮 Computing player metrics...');
@@ -188,12 +192,15 @@ function computeMetrics(): void {
         // +/- per 90
         const plusMinusPer90 = totalMinutes > 0 ? (onPitchGoalDifference / totalMinutes) * 90 : 0;
 
-        // Team minutes share
+        // Share of all squad minutes (informational)
         const teamMinutes = teamTotalMinutes.get(teamId) || 1;
         const teamMinutesShare = totalMinutes / teamMinutes;
 
-        // Qualification: >= 20% of team minutes
-        const qualified = teamMinutesShare >= 0.20;
+        // Qualification: >= 20% of available single-player pitch time
+        // (team matches × 90). Using raw squad-minute sum made 20% unreachable.
+        const teamMatchesPlayed = teamMatchIds.get(teamId)?.size || 1;
+        const availableMinutes = teamMatchesPlayed * 90;
+        const qualified = totalMinutes / availableMinutes >= 0.20;
 
         derivedStats.push({
             playerId: player.id,

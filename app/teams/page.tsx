@@ -1,76 +1,66 @@
-import fs from 'fs';
-import path from 'path';
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import { loadTeams, loadPlayerStats, loadMatches } from '@/lib/data';
+import TeamsClient from './TeamsClient';
 
-interface Team {
-    id: string;
-    name: string;
-    league: string;
-    season: number;
-}
+export const metadata: Metadata = {
+    title: 'Teams',
+};
 
-interface PlayerStat {
-    playerId: string;
-    playerName: string;
-    teamId: string;
-    totalMinutes: number;
-}
-
-function loadTeams(): Team[] {
-    try {
-        const filePath = path.join(process.cwd(), 'data/raw/teams.json');
-        const content = fs.readFileSync(filePath, 'utf-8');
-        return JSON.parse(content);
-    } catch {
-        return [];
-    }
-}
-
-function loadPlayerStats(): PlayerStat[] {
-    try {
-        const filePath = path.join(process.cwd(), 'data/derived/player_stats.json');
-        const content = fs.readFileSync(filePath, 'utf-8');
-        return JSON.parse(content);
-    } catch {
-        return [];
-    }
-}
-
-export default function TeamsPage() {
+export default function TeamsPage({
+    searchParams,
+}: {
+    searchParams?: { league?: string };
+}) {
     const teams = loadTeams();
     const playerStats = loadPlayerStats();
+    const matches = loadMatches();
 
-    // Count players per team
     const teamPlayerCounts = new Map<string, number>();
+    const teamGoals = new Map<string, number>();
     for (const stat of playerStats) {
-        const count = teamPlayerCounts.get(stat.teamId) || 0;
-        teamPlayerCounts.set(stat.teamId, count + 1);
+        teamPlayerCounts.set(stat.teamId, (teamPlayerCounts.get(stat.teamId) || 0) + 1);
+        teamGoals.set(stat.teamId, (teamGoals.get(stat.teamId) || 0) + stat.totalGoals);
     }
 
+    const teamMatchCounts = new Map<string, number>();
+    for (const m of matches) {
+        teamMatchCounts.set(m.homeTeamId, (teamMatchCounts.get(m.homeTeamId) || 0) + 1);
+        teamMatchCounts.set(m.awayTeamId, (teamMatchCounts.get(m.awayTeamId) || 0) + 1);
+    }
+
+    const rows = teams.map((team) => ({
+        id: team.id,
+        name: team.name,
+        league: team.league,
+        season: team.season,
+        players: teamPlayerCounts.get(team.id) || 0,
+        goals: teamGoals.get(team.id) || 0,
+        matches: teamMatchCounts.get(team.id) || 0,
+    }));
+
+    const leagues = Array.from(new Set(teams.map((t) => t.league))).sort();
+    const initialLeague = searchParams?.league || '';
+
     return (
-        <div className="container mx-auto px-4 py-8">
-            <h1 className="mb-8">Teams</h1>
+        <div className="container page">
+            <header className="page-header">
+                <h1>Teams</h1>
+                <p>
+                    {teams.length} clubs across {leagues.length} leagues — filter and open a roster.
+                </p>
+            </header>
 
             {teams.length === 0 ? (
-                <div className="card text-center py-12">
-                    <p className="text-gray-500">No team data available. Please run the scraper first.</p>
+                <div className="card" style={{ textAlign: 'center', padding: '3rem' }}>
+                    <p className="text-secondary" style={{ margin: 0 }}>
+                        No team data available. Run the data rebuild / compute pipeline first.
+                    </p>
+                    <p className="meta-line" style={{ marginTop: '0.75rem', marginBottom: 0 }}>
+                        <code>npm run rebuild-data && npm run compute</code>
+                    </p>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {teams.map(team => (
-                        <Link
-                            key={team.id}
-                            href={`/teams/${team.id}`}
-                            className="card hover:shadow-lg transition-shadow"
-                        >
-                            <h3 className="text-xl font-semibold mb-2">{team.name}</h3>
-                            <p className="text-gray-600 text-sm mb-1">{team.league}</p>
-                            <p className="text-gray-500 text-sm">
-                                {teamPlayerCounts.get(team.id) || 0} players
-                            </p>
-                        </Link>
-                    ))}
-                </div>
+                <TeamsClient teams={rows} leagues={leagues} initialLeague={initialLeague} />
             )}
         </div>
     );
